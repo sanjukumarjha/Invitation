@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Aashraya//Griha Pravesh//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+SUMMARY:Griha Pravesh Ceremony - AASHRAYA
+DESCRIPTION:Auspicious Griha Pravesh Housewarming Ceremony at AASHRAYA. Join us with your family to celebrate our new beginning.
+LOCATION:House No. B-16, Block B, Vasant Vihar, New Delhi - 110057
+DTSTART:20301030T020000Z
+DTEND:20301030T100000Z
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR
