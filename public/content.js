@@ -40,7 +40,7 @@ window.AASHRAYA_CONTENT = {
   eventCard: {
     day: "शनिवार",
     date: "16 जनवरी 2027",
-    time: "प्रातः 7:30",
+    time: "प्रातः 9:30",
     timeSub: "बजे से",
     ceremony: "गृह प्रवेश",
     ceremonySub: ""
@@ -48,7 +48,7 @@ window.AASHRAYA_CONTENT = {
 
   // Keep this set — Add to Calendar uses eventDateISO.
   // Format: YYYY-MM-DDTHH:mm:ss+05:30 for India time.
-  eventDateISO: "2027-01-16T07:30:00+05:30",
+  eventDateISO: "2027-01-16T09:30:00+05:30",
 
   eventDetails: [
     {
@@ -63,7 +63,7 @@ window.AASHRAYA_CONTENT = {
       id: "time",
       icon: "clock",
       label: "समय",
-      value: "प्रातः 7:30",
+      value: "प्रातः 9:30",
       badge: "बजे से",
       subValue: "पूजन एवं उत्सव"
     }
@@ -84,7 +84,7 @@ window.AASHRAYA_CONTENT = {
     {
       id: "pravesh",
       icon: "home",
-      time: "7:30 AM",
+      time: "9:30 AM",
       title: "Griha Pravesh",
       desc: "Auspicious entrance & threshold rituals"
     },
@@ -105,7 +105,7 @@ window.AASHRAYA_CONTENT = {
     {
       id: "bhajan",
       icon: "music",
-      time: "7:30 PM",
+      time: "9:30 PM",
       title: "Bhajan Sandhya",
       desc: "Soulful devotional bhajans & evening kirtan"
     }
