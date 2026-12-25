@@ -71,8 +71,8 @@ window.AASHRAYA_CONTENT = {
 
   venueDetails: {
     name: "",
-    addressLine1: "प्लॉट नं. 7-बी, भारत गार्डन (मटियाला)",
-    addressLine2: "उत्तम नगर, दिल्ली - 110059 निकटतम मेट्रो: नवादा मेट्रो स्टेशन",
+    addressLine1: "प्लॉट नं. 7-बी, भारत गार्डन (मटियाला)\n उत्तम नगर, दिल्ली - 110059",
+    addressLine2: "निकटतम मेट्रो: नवादा मेट्रो स्टेशन",
     cityBadge: "दिल्ली",
     address: "प्लॉट नं. 7-बी, भारत गार्डन (मटियाला), उत्तम नगर, दिल्ली - 110059 निकटतम मेट्रो: नवादा मेट्रो स्टेशन",
     googleMapsUrl: "https://maps.app.goo.gl/vduYYVh82y5BL5oj6?g_st=it",
@@ -126,7 +126,7 @@ window.AASHRAYA_CONTENT = {
   },
 
   footer: {
-    closingHeading: "हार्दिक शुभकामनाएँ एवं सादर अभिवादन",
+    closingHeading: "सादर अभिवादन",
     subHeading: "",
     closingScript: "",
     contactLabel: "संपर्क सूत्र",
@@ -216,6 +216,7 @@ console.info("[AASHRAYA] Editable content loaded:", window.AASHRAYA_CONTENT.page
     "#directions p:first-of-type {",
     "  font-size: 18px !important;",
     "  line-height: 1.45 !important;",
+    "  white-space: pre-line !important;",
     "}",
     "#directions p:last-of-type {",
     "  font-size: 15.5px !important;",
