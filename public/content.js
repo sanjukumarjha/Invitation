@@ -20,18 +20,18 @@ window.AASHRAYA_CONTENT = {
 
   hosts: {
     familyNames: "",
-    greeting: "आप सादर आमंत्रित हैं",
+    greeting: "",
     subHeading: "",
-    scriptTagline: "हमारा नया घर",
-    quote: "एक ऐसा स्थान जिसे घर कहते हैं, जहाँ हर कोने में एक याद बसी होती है और हर पल एक आशीर्वाद बन जाता है।"
+    scriptTagline: "",
+    quote: ""
   },
 
   blessings: {
     heading: "दिव्य आशीर्वाद की कामना के साथ",
 
-    openingSentiment: "हमारे परिवार में एक हर्षोल्लास एवं शुभ अवसर आने वाला है। आपसे सविनय अनुरोध है कि आप सपरिवार इस उत्सव में पधारें और हमें अपना स्नेह एवं शुभ आशीर्वाद प्रदान करें।",
+    openingSentiment: "परमपिता परमेश्वर की असीम कृपा से हमारे नवनिर्मित गृह के नूतन गृह प्रवेश के शुभ अवसर पर आप सहपरिवार सादर आमंत्रित हैं।",
     invitationRequest: "डॉ. बी. डी. शर्मा आप सभी को गृह प्रवेश के शुभ अवसर पर सादर आमंत्रित करते हैं।",
-    fullMessage: "हमारे परिवार में एक हर्षोल्लास एवं शुभ अवसर आने वाला है। आपसे सविनय अनुरोध है कि आप सपरिवार इस उत्सव में पधारें और हमें अपना स्नेह एवं शुभ आशीर्वाद प्रदान करें।",
+    fullMessage: "परमपिता परमेश्वर की असीम कृपा से हमारे नवनिर्मित गृह के नूतन गृह प्रवेश के शुभ अवसर पर आप सहपरिवार सादर आमंत्रित हैं।",
     invitationLead: "",
     ceremonyTitle: ""
   },
@@ -46,7 +46,7 @@ window.AASHRAYA_CONTENT = {
     ceremonySub: ""
   },
 
-  // Used by both the countdown timer and Add to Calendar.
+  // Keep this set — Add to Calendar uses eventDateISO.
   // Format: YYYY-MM-DDTHH:mm:ss+05:30 for India time.
   eventDateISO: "2027-01-16T07:30:00+05:30",
 
@@ -71,10 +71,10 @@ window.AASHRAYA_CONTENT = {
 
   venueDetails: {
     name: "",
-    addressLine1: "भारत गार्डन रोड, नन्हे पार्क",
-    addressLine2: "ओम विहार, उत्तम नगर, दिल्ली - 110059",
+    addressLine1: "प्लॉट नं. 7-बी, भारत गार्डन (मटियाला)",
+    addressLine2: "उत्तम नगर, दिल्ली - 110059 निकटतम मेट्रो: नवादा मेट्रो स्टेशन",
     cityBadge: "दिल्ली",
-    address: "भारत गार्डन रोड, नन्हे पार्क, ओम विहार, उत्तम नगर, दिल्ली - 110059",
+    address: "प्लॉट नं. 7-बी, भारत गार्डन (मटियाला), उत्तम नगर, दिल्ली - 110059 निकटतम मेट्रो: नवादा मेट्रो स्टेशन",
     googleMapsUrl: "https://maps.app.goo.gl/vduYYVh82y5BL5oj6?g_st=it",
     metroMapsUrl: "https://www.google.com/maps/search/?api=1&query=Nawada+Metro+Station,+New+Delhi",
     mapEmbedUrl: "https://www.google.com/maps?q=28.61561,77.0479432&hl=en&z=18&output=embed"
@@ -138,14 +138,20 @@ window.AASHRAYA_CONTENT = {
 
 // Keep the browser tab title in sync with pageTitle above.
 document.title = window.AASHRAYA_CONTENT.pageTitle;
-window.AASHRAYA_CONTENT_VERSION = "2.6-editable";
+window.AASHRAYA_CONTENT_VERSION = "2.7-editable";
 console.info("[AASHRAYA] Editable content loaded:", window.AASHRAYA_CONTENT.pageTitle);
 
-// Larger Hindi typography across all sections + ornate framed footer card.
+// Remove #invitation & #countdown + apply Hindi typography and ornate footer styles.
 (function applyCustomTypography() {
   var style = document.createElement("style");
   style.id = "hindi-font-overrides";
   style.textContent = [
+    /* Completely hide the "हमारा नया घर" (#invitation) and Countdown (#countdown) sections */
+    "#invitation,",
+    "#countdown {",
+    "  display: none !important;",
+    "}",
+
     /* Blessings card */
     "#blessings span.font-sans {",
     "  font-family: 'Tiro Devanagari Hindi', Georgia, serif !important;",
@@ -162,21 +168,6 @@ console.info("[AASHRAYA] Editable content loaded:", window.AASHRAYA_CONTENT.page
     "  font-size: 18px !important;",
     "  line-height: 1.65 !important;",
     "  font-weight: 600 !important;",
-    "}",
-
-    /* Invitation / Hosts card */
-    "#invitation span.font-sans {",
-    "  font-family: 'Amita', cursive !important;",
-    "  font-weight: 700 !important;",
-    "  font-size: 22px !important;",
-    "  letter-spacing: 0 !important;",
-    "  line-height: 1.4 !important;",
-    "  text-transform: none !important;",
-    "  color: #7a5416 !important;",
-    "}",
-    "#invitation p {",
-    "  font-size: 16px !important;",
-    "  line-height: 1.65 !important;",
     "}",
 
     /* Event Highlights card (दिनांक / समय / कार्यक्रम) */
@@ -205,29 +196,6 @@ console.info("[AASHRAYA] Editable content loaded:", window.AASHRAYA_CONTENT.page
     "}",
     "#event-highlights button span {",
     "  font-size: 15px !important;",
-    "}",
-
-    /* Countdown card (अपना रिमाइंडर सेट करें, दिन/घंटे/मिनट/सेकंड, तारीख) */
-    "#countdown h3 {",
-    "  font-family: 'Tiro Devanagari Hindi', Georgia, serif !important;",
-    "  font-size: 18px !important;",
-    "  font-weight: 700 !important;",
-    "  letter-spacing: 0 !important;",
-    "  line-height: 1.4 !important;",
-    "  text-transform: none !important;",
-    "}",
-    "#countdown .grid > div > span:last-child {",
-    "  font-family: 'Tiro Devanagari Hindi', Georgia, serif !important;",
-    "  font-size: 14px !important;",
-    "  font-weight: 700 !important;",
-    "  letter-spacing: 0 !important;",
-    "  text-transform: none !important;",
-    "}",
-    "#countdown p {",
-    "  font-family: 'Tiro Devanagari Hindi', Georgia, serif !important;",
-    "  font-size: 14.5px !important;",
-    "  line-height: 1.5 !important;",
-    "  letter-spacing: 0 !important;",
     "}",
 
     /* Venue & Location section (स्थान एवं पता, पता, मैप / मेट्रो) */
@@ -261,7 +229,7 @@ console.info("[AASHRAYA] Editable content loaded:", window.AASHRAYA_CONTENT.page
     "  text-transform: none !important;",
     "}",
 
-    /* Ornate Framed Footer Card (matching golden-border reference) */
+    /* Ornate Framed Footer Card */
     "footer {",
     "  position: relative !important;",
     "  margin-top: 14px !important;",
@@ -289,7 +257,6 @@ console.info("[AASHRAYA] Editable content loaded:", window.AASHRAYA_CONTENT.page
     "  padding-bottom: 0 !important;",
     "  z-index: 10 !important;",
     "}",
-    /* Enlarge Mandala + Diya to match framed reference */
     "footer img[alt='Sacred Mandala Halo'] {",
     "  width: 108px !important;",
     "  height: 108px !important;",
@@ -298,7 +265,6 @@ console.info("[AASHRAYA] Editable content loaded:", window.AASHRAYA_CONTENT.page
     "  width: 62px !important;",
     "  height: auto !important;",
     "}",
-    /* Large Gold Calligraphy Heading: हार्दिक शुभकामनाएँ एवं सादर अभिवादन */
     "footer h4 {",
     "  font-family: 'Amita', cursive !important;",
     "  font-style: normal !important;",
@@ -310,21 +276,17 @@ console.info("[AASHRAYA] Editable content loaded:", window.AASHRAYA_CONTENT.page
     "  margin-top: 8px !important;",
     "  margin-bottom: 4px !important;",
     "}",
-    /* Remove "We eagerly look forward to your gracious presence & blessings" */
     "footer h4 + p {",
     "  display: none !important;",
     "}",
-    /* Wider Gold Floral Divider right below heading */
     "footer [aria-label='Ornate Gold Floral Divider'] {",
     "  width: 210px !important;",
     "  height: 26px !important;",
     "}",
-    /* Hide empty brand line and extra SVG squiggle */
     "footer > p,",
     "footer svg[viewBox='0 0 200 24'] {",
     "  display: none !important;",
     "}",
-    /* Contact Numbers Block */
     "#footer-contact-box {",
     "  position: relative;",
     "  z-index: 10;",
@@ -369,14 +331,12 @@ console.info("[AASHRAYA] Editable content loaded:", window.AASHRAYA_CONTENT.page
     "  background: #fbf5e6;",
     "  transform: translateY(-1px);",
     "}",
-    /* Back to Top button in Hindi */
     "footer button span {",
     "  font-family: 'Tiro Devanagari Hindi', Georgia, serif !important;",
     "  letter-spacing: 0 !important;",
     "  text-transform: none !important;",
     "  font-size: 13.5px !important;",
     "}",
-    /* Marigold Flowers seated cleanly at bottom of framed card */
     "footer img[alt='Auspicious Marigold Flowers'] {",
     "  position: relative;",
     "  z-index: 2;",
@@ -387,15 +347,10 @@ console.info("[AASHRAYA] Editable content loaded:", window.AASHRAYA_CONTENT.page
     "  #blessings span.font-sans { font-size: 20px !important; }",
     "  #blessings p:nth-of-type(1) { font-size: 19px !important; }",
     "  #blessings p:nth-of-type(2) { font-size: 20px !important; }",
-    "  #invitation span.font-sans { font-size: 26px !important; }",
-    "  #invitation p { font-size: 18px !important; }",
     "  #event-highlights .grid span { font-size: 16px !important; }",
     "  #event-highlights .grid h4 { font-size: 19px !important; }",
     "  #event-highlights .grid p { font-size: 15px !important; }",
     "  #event-highlights button span { font-size: 16px !important; }",
-    "  #countdown h3 { font-size: 22px !important; }",
-    "  #countdown .grid > div > span:last-child { font-size: 16px !important; }",
-    "  #countdown p { font-size: 16.5px !important; }",
     "  #directions > div > span:first-of-type { font-size: 20px !important; }",
     "  #directions p:first-of-type { font-size: 21px !important; }",
     "  #directions p:last-of-type { font-size: 17.5px !important; }",
@@ -421,21 +376,11 @@ console.info("[AASHRAYA] Editable content loaded:", window.AASHRAYA_CONTENT.page
     "ADD TO CALENDAR": "कैलेंडर में जोड़ें"
   };
 
-  var countdownUnitMap = {
-    "DAYS": "दिन",
-    "HOURS": "घंटे",
-    "MINUTES": "मिनट",
-    "SECONDS": "सेकंड"
-  };
-
   var directionsLabelMap = {
     "VENUE & LOCATION": "स्थान एवं पता",
     "MAP": "मैप",
     "METRO": "मेट्रो"
   };
-
-  var hindiCountdownWords = ["अपना", "रिमाइंडर", "सेट", "करें"];
-  var hindiDatePill = "शनिवार, 16 जनवरी 2027 • प्रातः 7:30 बजे से";
 
   var cornerSvg =
     '<svg viewBox="0 0 64 64" width="46" height="46" fill="none" stroke="#c89d42" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">' +
@@ -470,41 +415,7 @@ console.info("[AASHRAYA] Editable content loaded:", window.AASHRAYA_CONTENT.page
       }
     });
 
-    // 3. Countdown heading -> "अपना रिमाइंडर सेट करें"
-    var countdownHeading = document.querySelector("#countdown h3");
-    if (countdownHeading && countdownHeading.dataset.hindiApplied !== "1") {
-      var h3Spans = countdownHeading.querySelectorAll("span");
-      if (h3Spans.length >= 4) {
-        h3Spans.forEach(function (span, idx) {
-          if (idx < hindiCountdownWords.length) {
-            span.textContent = hindiCountdownWords[idx];
-          } else {
-            span.textContent = "";
-            span.style.display = "none";
-          }
-        });
-        countdownHeading.dataset.hindiApplied = "1";
-      }
-    }
-
-    // 4. Countdown units -> दिन / घंटे / मिनट / सेकंड
-    document.querySelectorAll("#countdown span").forEach(function (el) {
-      if (el.children.length > 0) return;
-      var key = (el.textContent || "").trim().toUpperCase();
-      if (countdownUnitMap[key]) {
-        el.textContent = countdownUnitMap[key];
-      }
-    });
-
-    // 5. Countdown date pill -> "शनिवार, 16 जनवरी 2027 • प्रातः 7:30 बजे से"
-    document.querySelectorAll("#countdown p").forEach(function (el) {
-      var txt = (el.textContent || "").trim();
-      if ((txt.includes("2027") || txt.includes("2030") || txt.toLowerCase().includes("onwards")) && txt !== hindiDatePill) {
-        el.textContent = hindiDatePill;
-      }
-    });
-
-    // 6. Venue & Location heading and MAP / METRO buttons -> Hindi
+    // 3. Venue & Location heading and MAP / METRO buttons -> Hindi
     document.querySelectorAll("#directions span").forEach(function (el) {
       if (el.children.length > 0) return;
       var key = (el.textContent || "").trim().toUpperCase();
@@ -544,17 +455,15 @@ console.info("[AASHRAYA] Editable content loaded:", window.AASHRAYA_CONTENT.page
       }
     }
 
-    // 7. Footer enhancements: ornate corners, contact numbers, Hindi Back-to-Top
+    // 4. Footer enhancements: ornate corners, contact numbers, Hindi Back-to-Top
     var footer = document.querySelector("footer");
     if (footer) {
-      // Translate BACK TO TOP button
       footer.querySelectorAll("button span").forEach(function (el) {
         if ((el.textContent || "").trim().toUpperCase() === "BACK TO TOP") {
           el.textContent = "ऊपर जाएँ";
         }
       });
 
-      // Inject 4 ornate corner flourishes inside the framed footer
       if (!document.getElementById("footer-corner-ornaments")) {
         var corners = document.createElement("div");
         corners.id = "footer-corner-ornaments";
@@ -567,7 +476,6 @@ console.info("[AASHRAYA] Editable content loaded:", window.AASHRAYA_CONTENT.page
         footer.appendChild(corners);
       }
 
-      // Inject Contact Numbers right below the Gold Floral Divider
       var footerDivider = footer.querySelector("[aria-label='Ornate Gold Floral Divider']");
       var footerCfg = window.AASHRAYA_CONTENT && window.AASHRAYA_CONTENT.footer;
       var contacts = (footerCfg && footerCfg.contacts) || [];
