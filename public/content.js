@@ -151,7 +151,7 @@ window.AASHRAYA_CONTENT = {
 
 // Keep the browser tab title in sync with pageTitle above.
 document.title = window.AASHRAYA_CONTENT.pageTitle;
-window.AASHRAYA_CONTENT_VERSION = "3.1-editable";
+window.AASHRAYA_CONTENT_VERSION = "3.2-editable";
 console.info("[AASHRAYA] Editable content loaded:", window.AASHRAYA_CONTENT.pageTitle);
 
 // Remove #invitation & #countdown + apply Hindi typography and ornate footer styles.
@@ -313,7 +313,7 @@ console.info("[AASHRAYA] Editable content loaded:", window.AASHRAYA_CONTENT.page
     "  margin: 16px auto 20px;",
     "  padding: 0 2px;",
     "  display: grid;",
-    "  grid-template-columns: repeat(2, minmax(0, 1fr));",
+    "  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);",
     "  gap: clamp(8px, 2.2vw, 18px);",
     "  align-items: stretch;",
     "  text-align: center;",
@@ -327,7 +327,7 @@ console.info("[AASHRAYA] Editable content loaded:", window.AASHRAYA_CONTENT.page
     "  flex-direction: column;",
     "  align-items: center;",
     "  justify-content: center;",
-    "  padding: clamp(14px, 3.2vw, 22px) clamp(7px, 2vw, 16px);",
+    "  padding: clamp(14px, 3.2vw, 22px) clamp(6px, 1.8vw, 16px);",
     "  border-radius: clamp(12px, 2vw, 14px);",
     "  background: linear-gradient(180deg, rgba(255, 253, 247, 0.92) 0%, rgba(250, 242, 224, 0.72) 100%);",
     "  border: 1px solid rgba(204, 160, 68, 0.45);",
@@ -357,14 +357,23 @@ console.info("[AASHRAYA] Editable content loaded:", window.AASHRAYA_CONTENT.page
     "}",
     "#footer-hosts-grid .host-name,",
     "#footer-hosts-grid .host-name-single {",
-    "  font-size: clamp(15px, 4.1vw, 19.5px);",
+    "  font-size: clamp(13.5px, 3.95vw, 19.5px);",
     "  font-weight: 700;",
     "  color: #211408;",
-    "  line-height: 1.42;",
+    "  line-height: 1.4;",
     "  margin-bottom: clamp(8px, 1.8vw, 10px);",
     "  white-space: normal;",
-    "  text-wrap: balance;",
     "  letter-spacing: 0;",
+    "}",
+    "#footer-hosts-grid .host-name-part,",
+    "#footer-hosts-grid .host-name-conj {",
+    "  display: block;",
+    "}",
+    "#footer-hosts-grid .host-name-part {",
+    "  white-space: nowrap;",
+    "}",
+    "#footer-hosts-grid .host-name-conj {",
+    "  line-height: 1.25;",
     "}",
     "#footer-hosts-grid .host-details {",
     "  font-size: clamp(13.5px, 3.65vw, 18px);",
@@ -469,7 +478,7 @@ console.info("[AASHRAYA] Editable content loaded:", window.AASHRAYA_CONTENT.page
     "  footer [aria-label='Ornate Gold Floral Divider'] { width: 260px !important; height: 30px !important; }",
     "}",
 
-    /* Desktop spacing & matched sizes for two-column host cards */
+    /* Desktop spacing & single-line स्वागतकर्ता name */
     "@media (min-width: 720px) {",
     "  #footer-hosts-grid {",
     "    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);",
@@ -485,9 +494,15 @@ console.info("[AASHRAYA] Editable content loaded:", window.AASHRAYA_CONTENT.page
     "  #footer-hosts-grid .host-name,",
     "  #footer-hosts-grid .host-name-single {",
     "    font-size: 19.5px;",
+    "    line-height: 1.42;",
     "  }",
     "  #footer-hosts-grid .host-name-single {",
     "    white-space: nowrap;",
+    "  }",
+    "  #footer-hosts-grid .host-name-part,",
+    "  #footer-hosts-grid .host-name-conj {",
+    "    display: inline;",
+    "    line-height: inherit;",
     "  }",
     "  #footer-hosts-grid .host-details {",
     "    font-size: 18px;",
@@ -645,7 +660,27 @@ console.info("[AASHRAYA] Editable content loaded:", window.AASHRAYA_CONTENT.page
 
         var leftName = document.createElement("div");
         leftName.className = "host-name host-name-single";
-        leftName.textContent = swagat.name || "रीता शर्मा एवं बिक्रमेंद्र कुमार शर्मा";
+        var rawSwagatName = swagat.name || "रीता शर्मा एवं बिक्रमेंद्र कुमार शर्मा";
+        var swagatNameParts = rawSwagatName.split(/\s+एवं\s+/);
+        if (swagatNameParts.length === 2) {
+          var partOne = document.createElement("span");
+          partOne.className = "host-name-part";
+          partOne.textContent = swagatNameParts[0];
+
+          var partConj = document.createElement("span");
+          partConj.className = "host-name-conj";
+          partConj.textContent = " एवं ";
+
+          var partTwo = document.createElement("span");
+          partTwo.className = "host-name-part";
+          partTwo.textContent = swagatNameParts[1];
+
+          leftName.appendChild(partOne);
+          leftName.appendChild(partConj);
+          leftName.appendChild(partTwo);
+        } else {
+          leftName.textContent = rawSwagatName;
+        }
         leftCol.appendChild(leftName);
 
         if (contacts.length) {
