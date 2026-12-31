@@ -134,15 +134,14 @@ window.AASHRAYA_CONTENT = {
     swagatKarta: {
       heading: "स्वागतकर्ता",
       name: "रीता शर्मा एवं बिक्रमेंद्र कुमार शर्मा",
-      mobileLabel: "मोबाइल:"
+      mobileLabel: "मोबाइल"
     },
     akankshi: {
       heading: "आकांक्षी",
       name: "डॉ. बी. डी. शर्मा",
       detailsLines: [
-        "सेवानिवृत्त प्राचार्य,",
-        "एस.एच.एम.सी. ग्वालियर,",
-        "मध्य प्रदेश"
+        "पूर्व प्राचार्य",
+        "एस.एच.मेडिकल कॉलेज ग्वालियर, म.प्र."
       ]
     },
     brandUrl: "",
@@ -152,7 +151,7 @@ window.AASHRAYA_CONTENT = {
 
 // Keep the browser tab title in sync with pageTitle above.
 document.title = window.AASHRAYA_CONTENT.pageTitle;
-window.AASHRAYA_CONTENT_VERSION = "2.8-editable";
+window.AASHRAYA_CONTENT_VERSION = "2.9-editable";
 console.info("[AASHRAYA] Editable content loaded:", window.AASHRAYA_CONTENT.pageTitle);
 
 // Remove #invitation & #countdown + apply Hindi typography and ornate footer styles.
@@ -249,13 +248,13 @@ console.info("[AASHRAYA] Editable content loaded:", window.AASHRAYA_CONTENT.page
     /* Ornate Framed Footer Card */
     "footer {",
     "  position: relative !important;",
-    "  margin-top: 14px !important;",
+    "  margin-top: 16px !important;",
     "  margin-bottom: 24px !important;",
-    "  padding: 28px 12px 0 !important;",
-    "  border-radius: 18px !important;",
-    "  background: linear-gradient(180deg, rgba(255,253,248,0.88) 0%, rgba(252,248,239,0.92) 100%) !important;",
+    "  padding: 28px 14px 0 !important;",
+    "  border-radius: 20px !important;",
+    "  background: linear-gradient(180deg, rgba(255,253,248,0.92) 0%, rgba(252,247,236,0.96) 100%) !important;",
     "  border: 1.5px solid #d4af37 !important;",
-    "  box-shadow: 0 14px 40px rgba(140, 94, 24, 0.1) !important;",
+    "  box-shadow: 0 16px 42px rgba(140, 94, 24, 0.12) !important;",
     "  overflow: hidden !important;",
     "}",
     "footer::before {",
@@ -263,108 +262,180 @@ console.info("[AASHRAYA] Editable content loaded:", window.AASHRAYA_CONTENT.page
     "  position: absolute;",
     "  inset: 8px;",
     "  border: 1.5px dotted #c9a14a;",
-    "  border-radius: 12px;",
+    "  border-radius: 13px;",
     "  pointer-events: none;",
     "  z-index: 3;",
     "}",
     "footer > div:first-of-type {",
     "  max-width: 100% !important;",
-    "  padding-left: 8px !important;",
-    "  padding-right: 8px !important;",
+    "  padding-left: 6px !important;",
+    "  padding-right: 6px !important;",
     "  padding-bottom: 0 !important;",
     "  z-index: 10 !important;",
     "}",
     "footer img[alt='Sacred Mandala Halo'] {",
-    "  width: 108px !important;",
-    "  height: 108px !important;",
+    "  width: 112px !important;",
+    "  height: 112px !important;",
     "}",
     "footer img[alt='Auspicious Diya'] {",
-    "  width: 62px !important;",
+    "  width: 64px !important;",
     "  height: auto !important;",
     "}",
     "footer h4 {",
     "  font-family: 'Amita', cursive !important;",
     "  font-style: normal !important;",
     "  font-weight: 700 !important;",
-    "  font-size: 24px !important;",
-    "  line-height: 1.5 !important;",
+    "  font-size: 27px !important;",
+    "  line-height: 1.45 !important;",
     "  letter-spacing: 0 !important;",
-    "  color: #8f6216 !important;",
+    "  color: #875912 !important;",
     "  margin-top: 8px !important;",
-    "  margin-bottom: 4px !important;",
+    "  margin-bottom: 6px !important;",
     "}",
     "footer h4 + p {",
     "  display: none !important;",
     "}",
     "footer [aria-label='Ornate Gold Floral Divider'] {",
-    "  width: 210px !important;",
-    "  height: 26px !important;",
+    "  width: 220px !important;",
+    "  height: 28px !important;",
     "}",
     "footer > p,",
     "footer svg[viewBox='0 0 200 24'] {",
     "  display: none !important;",
     "}",
 
-    /* Two-column Footer Hosts Grid (स्वागतकर्ता & आकांक्षी) */
+    /* Upgraded Responsive Footer Hosts Cards (स्वागतकर्ता & आकांक्षी) */
     "#footer-hosts-grid {",
     "  position: relative;",
     "  z-index: 10;",
     "  width: 100%;",
-    "  max-width: 600px;",
-    "  margin: 14px auto 16px;",
+    "  max-width: 680px;",
+    "  margin: 18px auto 22px;",
     "  padding: 0 2px;",
     "  display: grid;",
-    "  grid-template-columns: max-content minmax(0, 1fr);",
-    "  align-items: start;",
-    "  justify-content: center;",
-    "  column-gap: 12px;",
+    "  grid-template-columns: 1fr;",
+    "  gap: 14px;",
+    "  align-items: stretch;",
     "  text-align: center;",
     "  font-family: 'Tiro Devanagari Hindi', Georgia, serif;",
-    "  color: #2b1d0e;",
+    "  color: #26180a;",
     "}",
     "#footer-hosts-grid .host-col {",
+    "  position: relative;",
     "  display: flex;",
     "  flex-direction: column;",
     "  align-items: center;",
+    "  justify-content: center;",
+    "  padding: 18px 12px 16px;",
+    "  border-radius: 14px;",
+    "  background: linear-gradient(180deg, rgba(255, 253, 247, 0.92) 0%, rgba(250, 242, 224, 0.72) 100%);",
+    "  border: 1px solid rgba(204, 160, 68, 0.45);",
+    "  box-shadow: 0 6px 20px rgba(143, 98, 22, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);",
     "}",
     "#footer-hosts-grid .host-heading {",
-    "  font-size: clamp(16px, 4.3vw, 22px);",
+    "  position: relative;",
+    "  display: inline-flex;",
+    "  flex-direction: column;",
+    "  align-items: center;",
+    "  font-size: clamp(21px, 5.4vw, 25px);",
     "  font-weight: 700;",
-    "  color: #6d4410;",
-    "  line-height: 1.35;",
-    "  margin-bottom: 8px;",
+    "  color: #7a4b0d;",
+    "  line-height: 1.3;",
+    "  margin-bottom: 12px;",
+    "  padding-bottom: 6px;",
     "  letter-spacing: 0;",
     "}",
+    "#footer-hosts-grid .host-heading::after {",
+    "  content: '';",
+    "  display: block;",
+    "  width: 48px;",
+    "  height: 2px;",
+    "  margin-top: 5px;",
+    "  border-radius: 999px;",
+    "  background: linear-gradient(90deg, transparent, #c99a3b, transparent);",
+    "}",
     "#footer-hosts-grid .host-name {",
-    "  font-size: clamp(10.5px, 2.85vw, 16px);",
-    "  font-weight: 600;",
-    "  color: #24180b;",
+    "  font-size: clamp(19px, 4.9vw, 22px);",
+    "  font-weight: 700;",
+    "  color: #211408;",
     "  line-height: 1.45;",
     "  margin-bottom: 10px;",
     "}",
     "#footer-hosts-grid .host-name-single {",
+    "  font-size: clamp(15px, 4.2vw, 20.5px);",
     "  white-space: nowrap;",
     "}",
     "#footer-hosts-grid .host-details {",
-    "  font-size: clamp(10.5px, 2.85vw, 15.5px);",
+    "  font-size: clamp(16px, 4.1vw, 18.5px);",
     "  font-weight: 500;",
-    "  color: #2b1d0e;",
-    "  line-height: 1.55;",
+    "  color: #362310;",
+    "  line-height: 1.6;",
+    "}",
+    "#footer-hosts-grid .host-role {",
+    "  font-weight: 600;",
+    "  color: #5e3a0c;",
+    "  margin-bottom: 2px;",
+    "}",
+    "#footer-hosts-grid .host-mobile-section {",
+    "  display: flex;",
+    "  flex-direction: column;",
+    "  align-items: center;",
+    "  gap: 8px;",
+    "  margin-top: 2px;",
+    "}",
+    "#footer-hosts-grid .host-mobile-label {",
+    "  font-size: clamp(15px, 3.8vw, 17px);",
+    "  font-weight: 600;",
+    "  color: #6b4614;",
+    "  line-height: 1.3;",
+    "}",
+    "#footer-hosts-grid .host-phones-list {",
+    "  display: flex;",
+    "  flex-wrap: wrap;",
+    "  align-items: center;",
+    "  justify-content: center;",
+    "  gap: 8px;",
     "}",
     "#footer-hosts-grid .host-phone-link {",
-    "  color: inherit;",
+    "  display: inline-flex;",
+    "  align-items: center;",
+    "  gap: 6px;",
+    "  padding: 5px 13px;",
+    "  border-radius: 999px;",
+    "  background: rgba(212, 175, 55, 0.12);",
+    "  border: 1px solid rgba(186, 138, 44, 0.38);",
+    "  color: #2b1a09;",
+    "  font-size: clamp(15.5px, 4vw, 18px);",
+    "  font-weight: 600;",
+    "  font-variant-numeric: tabular-nums;",
     "  text-decoration: none;",
+    "  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;",
     "}",
-    "#footer-hosts-grid .host-phone-link:hover {",
+    "#footer-hosts-grid .host-phone-link:hover,",
+    "#footer-hosts-grid .host-phone-link:focus-visible {",
+    "  background: rgba(212, 175, 55, 0.24);",
+    "  border-color: #9e6e18;",
+    "  color: #6a4208;",
+    "  transform: translateY(-1px);",
+    "}",
+    "#footer-hosts-grid .host-phone-icon {",
+    "  width: 14px;",
+    "  height: 14px;",
     "  color: #8f6216;",
-    "  text-decoration: underline;",
+    "  flex-shrink: 0;",
     "}",
 
+    /* Back to Top button polish */
+    "footer button {",
+    "  margin-top: 4px !important;",
+    "  margin-bottom: 12px !important;",
+    "  box-shadow: 0 6px 18px rgba(122, 79, 17, 0.22) !important;",
+    "}",
     "footer button span {",
     "  font-family: 'Tiro Devanagari Hindi', Georgia, serif !important;",
     "  letter-spacing: 0 !important;",
     "  text-transform: none !important;",
-    "  font-size: 13.5px !important;",
+    "  font-size: 15px !important;",
     "}",
     "footer img[alt='Auspicious Marigold Flowers'] {",
     "  position: relative;",
@@ -387,18 +458,38 @@ console.info("[AASHRAYA] Editable content loaded:", window.AASHRAYA_CONTENT.page
     "  footer > div:first-of-type { padding-left: 12px !important; padding-right: 12px !important; }",
     "  footer img[alt='Sacred Mandala Halo'] { width: 126px !important; height: 126px !important; }",
     "  footer img[alt='Auspicious Diya'] { width: 74px !important; }",
-    "  footer h4 { font-size: 30px !important; }",
+    "  footer h4 { font-size: 32px !important; }",
     "  footer [aria-label='Ornate Gold Floral Divider'] { width: 260px !important; height: 30px !important; }",
-    "  #footer-hosts-grid { column-gap: 32px; margin: 18px auto 20px; }",
-    "  #footer-hosts-grid .host-heading { font-size: 24px; margin-bottom: 10px; }",
-    "  #footer-hosts-grid .host-name { font-size: 17.5px; margin-bottom: 12px; }",
-    "  #footer-hosts-grid .host-details { font-size: 17px; line-height: 1.6; }",
+    "}",
+
+    /* Side-by-side two-column cards on wider screens without shrinking fonts */
+    "@media (min-width: 720px) {",
+    "  #footer-hosts-grid {",
+    "    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);",
+    "    gap: 18px;",
+    "    margin: 22px auto 26px;",
+    "  }",
+    "  #footer-hosts-grid .host-col {",
+    "    padding: 22px 16px 20px;",
+    "  }",
+    "  #footer-hosts-grid .host-heading {",
+    "    font-size: 25px;",
+    "  }",
+    "  #footer-hosts-grid .host-name {",
+    "    font-size: 21px;",
+    "  }",
+    "  #footer-hosts-grid .host-name-single {",
+    "    font-size: 19px;",
+    "  }",
+    "  #footer-hosts-grid .host-details {",
+    "    font-size: 18px;",
+    "  }",
     "}"
   ].join("\n");
   document.head.appendChild(style);
 })();
 
-// Hide Share Invitation button, translate labels to Hindi, and enhance footer with frame & hosts grid.
+// Hide Share Invitation button, translate labels to Hindi, and enhance footer with frame & hosts cards.
 (function customizeRenderedUI() {
   var eventLabelMap = {
     "DATE": "दिनांक",
@@ -421,6 +512,11 @@ console.info("[AASHRAYA] Editable content loaded:", window.AASHRAYA_CONTENT.page
     '<path d="M10 10 C22 10 24 22 14 26 C10 28 8 22 12 18 C16 14 22 18 26 26"/>' +
     '<circle cx="28" cy="14" r="1.6" fill="#c89d42"/>' +
     '<circle cx="14" cy="28" r="1.6" fill="#c89d42"/>' +
+    "</svg>";
+
+  var phoneSvg =
+    '<svg class="host-phone-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>' +
     "</svg>";
 
   function applyUpdates() {
@@ -481,7 +577,7 @@ console.info("[AASHRAYA] Editable content loaded:", window.AASHRAYA_CONTENT.page
       }
     }
 
-    // 4. Footer enhancements: ornate corners, स्वागतकर्ता / आकांक्षी columns, Hindi Back-to-Top
+    // 4. Footer enhancements: ornate corners, स्वागतकर्ता / आकांक्षी cards, Hindi Back-to-Top
     var footer = document.querySelector("footer");
     if (footer) {
       footer.querySelectorAll("button span").forEach(function (el) {
@@ -519,7 +615,7 @@ console.info("[AASHRAYA] Editable content loaded:", window.AASHRAYA_CONTENT.page
         var hostsGrid = document.createElement("div");
         hostsGrid.id = "footer-hosts-grid";
 
-        // Left Column: स्वागतकर्ता
+        // Card 1: स्वागतकर्ता
         var leftCol = document.createElement("div");
         leftCol.className = "host-col";
 
@@ -534,40 +630,31 @@ console.info("[AASHRAYA] Editable content loaded:", window.AASHRAYA_CONTENT.page
         leftCol.appendChild(leftName);
 
         if (contacts.length) {
-          var mobileWrap = document.createElement("div");
-          mobileWrap.className = "host-details";
+          var mobileSection = document.createElement("div");
+          mobileSection.className = "host-mobile-section";
 
-          var firstNum = String(contacts[0]).replace(/[^\d+]/g, "");
-          var line1 = document.createElement("div");
-          line1.appendChild(document.createTextNode((swagat.mobileLabel || "मोबाइल:") + " "));
-          var link1 = document.createElement("a");
-          link1.className = "host-phone-link";
-          link1.href = "tel:+91" + firstNum;
-          link1.textContent = contacts[0];
-          line1.appendChild(link1);
-          if (contacts.length > 1) {
-            line1.appendChild(document.createTextNode(","));
-          }
-          mobileWrap.appendChild(line1);
+          var mobileLabel = document.createElement("div");
+          mobileLabel.className = "host-mobile-label";
+          mobileLabel.textContent = (swagat.mobileLabel || "मोबाइल").replace(/:$/, "") + ":";
+          mobileSection.appendChild(mobileLabel);
 
-          for (var i = 1; i < contacts.length; i++) {
-            var numStr = String(contacts[i]).replace(/[^\d+]/g, "");
-            var lineNext = document.createElement("div");
-            var linkNext = document.createElement("a");
-            linkNext.className = "host-phone-link";
-            linkNext.href = "tel:+91" + numStr;
-            linkNext.textContent = contacts[i];
-            lineNext.appendChild(linkNext);
-            if (i < contacts.length - 1) {
-              lineNext.appendChild(document.createTextNode(","));
-            }
-            mobileWrap.appendChild(lineNext);
-          }
+          var phonesList = document.createElement("div");
+          phonesList.className = "host-phones-list";
 
-          leftCol.appendChild(mobileWrap);
+          contacts.forEach(function (contact) {
+            var numStr = String(contact).replace(/[^\d+]/g, "");
+            var phoneLink = document.createElement("a");
+            phoneLink.className = "host-phone-link";
+            phoneLink.href = "tel:+91" + numStr;
+            phoneLink.innerHTML = phoneSvg + "<span>" + contact + "</span>";
+            phonesList.appendChild(phoneLink);
+          });
+
+          mobileSection.appendChild(phonesList);
+          leftCol.appendChild(mobileSection);
         }
 
-        // Right Column: आकांक्षी
+        // Card 2: आकांक्षी
         var rightCol = document.createElement("div");
         rightCol.className = "host-col";
 
@@ -584,12 +671,14 @@ console.info("[AASHRAYA] Editable content loaded:", window.AASHRAYA_CONTENT.page
         var rightDetails = document.createElement("div");
         rightDetails.className = "host-details";
         var detailLines = akankshi.detailsLines || [
-          "सेवानिवृत्त प्राचार्य,",
-          "एस.एच.एम.सी. ग्वालियर,",
-          "मध्य प्रदेश"
+          "पूर्व प्राचार्य",
+          "एस.एच.मेडिकल कॉलेज ग्वालियर, म.प्र."
         ];
-        detailLines.forEach(function (lineText) {
+        detailLines.forEach(function (lineText, idx) {
           var dLine = document.createElement("div");
+          if (idx === 0) {
+            dLine.className = "host-role";
+          }
           dLine.textContent = lineText;
           rightDetails.appendChild(dLine);
         });
