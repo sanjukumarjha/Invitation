@@ -134,7 +134,7 @@ window.AASHRAYA_CONTENT = {
     swagatKarta: {
       heading: "स्वागतकर्ता",
       name: "रीता शर्मा एवं बिक्रमेंद्र कुमार शर्मा",
-      mobileLabel: "मोबाइल"
+      mobileLabel: ""
     },
     akankshi: {
       heading: "आकांक्षी",
@@ -689,7 +689,7 @@ console.info("[AASHRAYA] Editable content loaded:", window.AASHRAYA_CONTENT.page
 
           var mobileLabel = document.createElement("div");
           mobileLabel.className = "host-mobile-label";
-          mobileLabel.textContent = (swagat.mobileLabel || "मोबाइल").replace(/:$/, "") + ":";
+          mobileLabel.textContent = (swagat.mobileLabel || "").replace(/:$/, "") + "";
           mobileSection.appendChild(mobileLabel);
 
           var phonesList = document.createElement("div");
